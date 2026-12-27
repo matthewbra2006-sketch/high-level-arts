@@ -1,0 +1,359 @@
+:root{
+  --ink:#F5EBD6; --ink-2:#DACBAE; --muted:#B6A382; --line:#62523C; --line-2:#514330;
+  --bg:#3B3125; --bg-2:#463A2B; --accent:#E2C28E;
+  --surface:#463A2B; --recess:#2A2318; --cream:#F5EBD6;
+}
+body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");background-repeat:repeat;color:var(--ink)}
+
+/* raised surfaces: sticky bar, menus */
+.site-header{background:rgba(62,51,37,.97);background:color-mix(in srgb,var(--surface) 97%,transparent);border-bottom:1px solid var(--line)}
+.has-menu .menu,.submenu{background:var(--surface);border-color:var(--line);box-shadow:0 28px 54px -22px rgba(0,0,0,.8)}
+.menu a{color:var(--ink-2)}
+.menu a:hover,.sub-toggle:hover{background:rgba(242,231,208,.07);color:var(--ink)}
+
+/* the hero is untouched: keep its white pill and dark label exactly as on the live white build */
+.hero .btn-light{background:#fff;color:#0d0f12}
+.hero .eyebrow::before{background:var(--accent)}
+
+.hero .btn-light:hover{background:#e8ebf0}
+/* buttons: same shape and motion, inverted so they read on sand */
+.btn-ink,.btn-gold{background:var(--cream);color:#2A2115}
+.btn-ink:hover,.btn-gold:hover{background:#FFF8EA}
+.btn-outline{border-color:var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink)}
+.nav .btn{color:#2A2115}
+.cat-go,.trad-index a,.socials a{background:transparent;border-color:var(--line);color:var(--ink-2)}
+.cat-go:hover,.cat:hover .cat-go{border-color:var(--ink);color:var(--ink)}
+.cat:active .cat-go,.trad-index a.is-current{background:var(--cream);border-color:var(--cream);color:#2A2115}
+.trad-index a:hover{border-color:var(--ink);color:var(--ink)}
+.trad-index a:active{background:rgba(242,231,208,.10)}
+.trad-index a.is-current .count{color:rgba(42,33,21,.66)}
+.socials a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* phone menu panel must be sand too, not the white sheet from the light build */
+body.nav-open .site-header{background:var(--surface)}
+body.nav-open .nav{background:var(--surface);border-left:1px solid var(--line)}
+body.nav-open .nav .btn{color:#2A2115}
+
+/* the paintings are the brightest thing on the page: no light mat, just a hairline and a deep shadow */
+.tile,.frame,.grid-work .tile,.grid-gallery .tile{background:none}
+.frame,.cat img,.grid-gallery .tile img,.about-grid figure img{
+  box-shadow:0 0 0 1px rgba(242,231,208,.13),0 26px 46px -26px rgba(0,0,0,.85);
+}
+.tile img,.cat img,.grid-gallery .tile img{background-color:var(--surface)}
+
+/* form */
+.field input,.field select,.field textarea{background:rgba(242,231,208,.05);border-color:var(--line);color:var(--ink)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
+.field select option{background:var(--surface);color:var(--ink)}
+
+/* footer as the one recessed band */
+.site-footer{background:var(--recess);border-top:1px solid var(--line)}
+.footer-grid{color:var(--ink-2)}
+.footer-links a:hover{color:var(--ink)}
+
+/* lightbox and map */
+.lightbox{background:rgba(18,14,9,.96)}
+.map iframe{filter:invert(.92) hue-rotate(180deg) saturate(.7) brightness(.92)}
+.page-head .lede,.section-head p,.about-grid p,.band-inner p,.strip-links,.pager,.list-plain li,.contact-list li,.map-link{color:var(--ink-2)}
+.crumbs a:hover,.row-head a:hover{color:var(--ink)}
+
+/* cold sweep: nothing blue, periwinkle or cool grey is left in the sand palette */
+.hero .link-arrow.on-dark span{color:var(--accent)}
+.hero .btn-light:hover{background:#F6EEDE}
+.hero::after{background:linear-gradient(180deg,rgba(24,18,11,.86) 0%,rgba(24,18,11,.70) 26%,rgba(24,18,11,.52) 44%,rgba(24,18,11,.24) 60%,rgba(24,18,11,.06) 76%,rgba(24,18,11,0) 90%)}
+::selection{background:rgba(226,194,142,.45);color:#F7EFDE}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.map iframe{filter:invert(.92) hue-rotate(180deg) saturate(.5) sepia(.3) brightness(.9)}
+
+/* category cards: name and arrow on top, the painting under it, the count small beside the name.
+   the whole box is the button; the painting sits in a matte inside it and is never cropped. */
+.cat{display:flex;flex-direction:column;padding:14px;border:1px solid var(--line);border-radius:8px;background:transparent;transition:border-color .18s ease,background .18s ease,transform .22s cubic-bezier(.22,.61,.36,1)}
+.cat:hover{border-color:var(--ink-2);background:rgba(242,231,208,.045)}
+.cat:active{transform:scale(.994)}
+.cat:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.cat-body{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;flex:1}
+.cat-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.cat-name{margin:0;display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:clamp(17px,1.4vw,21px);font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.cat-name .arr{color:var(--accent);transition:transform .18s ease,color .18s ease}
+.cat:hover .cat-name .arr{transform:translateX(4px);color:var(--ink)}
+.cat-count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat .frame{display:block;aspect-ratio:3/4;border-radius:4px;background:var(--surface);overflow:hidden}
+.cat .frame img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .9s cubic-bezier(.2,.6,.2,1)}
+.cat:hover .frame img{transform:scale(1.02)}
+@media (max-width:600px){.cat{padding:12px}.cat .frame{aspect-ratio:auto;height:300px}.cat-name{font-size:18px}}
+/* one system on both pages: a portrait card per category, four across on a wide screen */
+.grid-work,.cats{grid-template-columns:repeat(4,1fr);gap:32px 24px}
+.cats.three{grid-template-columns:repeat(3,1fr);gap:32px 24px}
+@media (max-width:1100px){
+  .grid-work,.cats{grid-template-columns:repeat(2,1fr);gap:32px 24px}
+  .cats.three{grid-template-columns:repeat(2,1fr);gap:32px 24px}
+}
+@media (max-width:600px){
+  .grid-work,.cats,.cats.three{grid-template-columns:1fr;gap:26px}
+}
+
+/* about: home section + about page */
+.about-home{padding-top:34px;max-width:780px}
+.about-home p{color:var(--ink-2);font-weight:300;font-size:clamp(15px,1.2vw,17px);max-width:60ch}
+.about-home p + p{margin-top:18px}
+.about-home .about-lede{font-family:var(--display);font-weight:500;font-size:clamp(19px,1.9vw,25px);line-height:1.35;letter-spacing:-.02em;color:var(--ink);max-width:32ch}
+.about-home .link-arrow{margin-top:30px}
+.about-grid figure img{width:100%;height:auto}
+.about-close{max-width:56ch;font-size:clamp(15px,1.3vw,18px);font-weight:300;color:var(--ink-2)}
+.inline-link{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.inline-link:hover{color:var(--ink)}
+
+/* birdseed (#E2C28E) as the accent, in place of the old gold */
+.eyebrow,.section-head .eyebrow,.page-head .eyebrow{color:var(--accent)}
+.hero .eyebrow{color:rgba(255,255,255,.74)}
+.cat-name .arr{color:var(--accent)}
+.cat:hover .cat-name .arr{color:var(--ink)}
+.btn-ink:hover,.btn-gold:hover{background:var(--accent);color:#2A2115}
+.link-arrow span{color:var(--accent)}
+.link-arrow:hover span{color:var(--accent)}
+.inline-link:hover,.inline-link:focus-visible{color:var(--accent)}
+.crumbs a:hover,.row-head a:hover,.link-quiet:hover{color:var(--accent)}
+.trad-index a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* a brush stroke of birdseed passes over a card once, as if it is being painted.
+   decorative only: it sits behind the label, takes no clicks, and moves nothing. */
+.cat,.trad-index a{position:relative;isolation:isolate;overflow:hidden}
+.cat>*,.trad-index a>*{position:relative;z-index:2}
+.cat .frame{z-index:0}
+.cat::before,.trad-index a::before{
+  content:"";position:absolute;top:0;left:0;height:100%;width:120%;
+  pointer-events:none;z-index:1;opacity:0;
+  background-image:
+    linear-gradient(90deg, rgba(226,194,142,.58), rgba(226,194,142,.70) 42%, rgba(226,194,142,.52));
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22soft%22%20x%3D%22-25%25%22%20y%3D%22-40%25%22%20width%3D%22150%25%22%20height%3D%22180%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.55%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20filter%3D%22url%28%23soft%29%22%20d%3D%22M0.0%2C48.52%20L5.0%2C45.19%20L10.0%2C41.44%20L15.0%2C38.59%20L20.0%2C36.83%20L25.0%2C35.84%20L30.0%2C36.1%20L35.0%2C35.43%20L40.0%2C33.53%20L45.0%2C31.23%20L50.0%2C29.59%20L55.0%2C29.11%20L60.0%2C29.48%20L65.0%2C29.82%20L70.0%2C29.38%20L75.0%2C28.09%20L80.0%2C26.65%20L85.0%2C26.03%20L90.0%2C26.74%20L95.0%2C28.47%20L100.0%2C30.25%20L105.0%2C31.14%20L110.0%2C30.81%20L115.0%2C29.8%20L120.0%2C29.03%20L125.0%2C29.12%20L130.0%2C29.94%20L135.0%2C30.66%20L140.0%2C30.39%20L145.0%2C28.8%20L150.0%2C26.44%20L155.0%2C24.34%20L160.0%2C23.35%20L165.0%2C23.56%20L170.0%2C24.29%20L175.0%2C24.64%20L180.0%2C24.14%20L185.0%2C23.14%20L190.0%2C22.56%20L195.0%2C23.2%20L200.0%2C25.16%20L205.0%2C27.72%20L210.0%2C29.82%20L215.0%2C30.76%20L220.0%2C30.66%20L225.0%2C30.34%20L230.0%2C30.63%20L235.0%2C31.79%20L240.0%2C33.28%20L245.0%2C34.14%20L250.0%2C33.69%20L255.0%2C32.05%20L260.0%2C30.09%20L265.0%2C28.83%20L270.0%2C28.76%20L275.0%2C31.95%20L280.0%2C35.17%20L285.0%2C37.97%20L290.0%2C40.77%20L295.0%2C44.57%20L300.0%2C48.36%20L300.0%2C56.32%20L295.0%2C58.97%20L290.0%2C62.05%20L285.0%2C65.01%20L280.0%2C68.25%20L275.0%2C71.61%20L270.0%2C74.68%20L265.0%2C74.9%20L260.0%2C74.5%20L255.0%2C73.83%20L250.0%2C73.32%20L245.0%2C73.28%20L240.0%2C73.7%20L235.0%2C74.3%20L230.0%2C74.61%20L225.0%2C74.26%20L220.0%2C73.14%20L215.0%2C71.46%20L210.0%2C69.7%20L205.0%2C68.31%20L200.0%2C67.58%20L195.0%2C67.46%20L190.0%2C67.6%20L185.0%2C67.6%20L180.0%2C67.14%20L175.0%2C66.23%20L170.0%2C65.17%20L165.0%2C64.44%20L160.0%2C64.41%20L155.0%2C65.21%20L150.0%2C66.62%20L145.0%2C68.18%20L140.0%2C69.43%20L135.0%2C70.1%20L130.0%2C70.23%20L125.0%2C70.15%20L120.0%2C70.29%20L115.0%2C70.95%20L110.0%2C72.12%20L105.0%2C73.49%20L100.0%2C74.59%20L95.0%2C75.03%20L90.0%2C74.68%20L85.0%2C73.75%20L80.0%2C72.68%20L75.0%2C71.93%20L70.0%2C71.77%20L65.0%2C72.15%20L60.0%2C72.72%20L55.0%2C73.06%20L50.0%2C72.87%20L45.0%2C72.13%20L40.0%2C71.15%20L35.0%2C70.4%20L30.0%2C70.26%20L25.0%2C70.45%20L20.0%2C69.21%20L15.0%2C67.45%20L10.0%2C64.65%20L5.0%2C60.42%20L0.0%2C56.0%20Z%20M94.9%2C38.45%20L106.1%2C40.1825%20L106.1%2C61.55%20L94.9%2C60.395%20Z%20M139.2%2C41.18%20L133.8%2C42.503%20L133.8%2C58.82%20L139.2%2C57.938%20Z%20M174.7%2C36.98%20L188.3%2C38.933%20L188.3%2C63.02%20L174.7%2C61.718%20Z%20M205.3%2C42.02%20L201.7%2C43.217%20L201.7%2C57.98%20L205.3%2C57.182%20Z%20M231%2C39.5%20L241%2C41.075%20L241%2C60.5%20L231%2C59.45%20Z%20M257.25%2C42.86%20L249.75%2C43.931%20L249.75%2C57.14%20L257.25%2C56.426%20Z%20M140%2C13.6%20C164%2C15.3%20196%2C18.36%20220%2C17.68%20C196%2C22.44%20164%2C21.42%20140%2C20.4%20Z%20M168%2C10.4%20C187.8%2C11.7%20214.2%2C14.04%20234%2C13.52%20C214.2%2C17.16%20187.8%2C16.38%20168%2C15.6%20Z%20M198%2C81.9%20C214.2%2C83.45%20235.8%2C86.24%20252%2C85.62%20C235.8%2C89.96%20214.2%2C89.03%20198%2C88.1%20Z%20M226%2C85.6%20C247.6%2C86.8%20276.4%2C88.96%20298%2C88.48%20C276.4%2C91.84%20247.6%2C91.12%20226%2C90.4%20Z%22%2F%3E%3C%2Fsvg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22soft%22%20x%3D%22-25%25%22%20y%3D%22-40%25%22%20width%3D%22150%25%22%20height%3D%22180%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.55%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20filter%3D%22url%28%23soft%29%22%20d%3D%22M0.0%2C48.52%20L5.0%2C45.19%20L10.0%2C41.44%20L15.0%2C38.59%20L20.0%2C36.83%20L25.0%2C35.84%20L30.0%2C36.1%20L35.0%2C35.43%20L40.0%2C33.53%20L45.0%2C31.23%20L50.0%2C29.59%20L55.0%2C29.11%20L60.0%2C29.48%20L65.0%2C29.82%20L70.0%2C29.38%20L75.0%2C28.09%20L80.0%2C26.65%20L85.0%2C26.03%20L90.0%2C26.74%20L95.0%2C28.47%20L100.0%2C30.25%20L105.0%2C31.14%20L110.0%2C30.81%20L115.0%2C29.8%20L120.0%2C29.03%20L125.0%2C29.12%20L130.0%2C29.94%20L135.0%2C30.66%20L140.0%2C30.39%20L145.0%2C28.8%20L150.0%2C26.44%20L155.0%2C24.34%20L160.0%2C23.35%20L165.0%2C23.56%20L170.0%2C24.29%20L175.0%2C24.64%20L180.0%2C24.14%20L185.0%2C23.14%20L190.0%2C22.56%20L195.0%2C23.2%20L200.0%2C25.16%20L205.0%2C27.72%20L210.0%2C29.82%20L215.0%2C30.76%20L220.0%2C30.66%20L225.0%2C30.34%20L230.0%2C30.63%20L235.0%2C31.79%20L240.0%2C33.28%20L245.0%2C34.14%20L250.0%2C33.69%20L255.0%2C32.05%20L260.0%2C30.09%20L265.0%2C28.83%20L270.0%2C28.76%20L275.0%2C31.95%20L280.0%2C35.17%20L285.0%2C37.97%20L290.0%2C40.77%20L295.0%2C44.57%20L300.0%2C48.36%20L300.0%2C56.32%20L295.0%2C58.97%20L290.0%2C62.05%20L285.0%2C65.01%20L280.0%2C68.25%20L275.0%2C71.61%20L270.0%2C74.68%20L265.0%2C74.9%20L260.0%2C74.5%20L255.0%2C73.83%20L250.0%2C73.32%20L245.0%2C73.28%20L240.0%2C73.7%20L235.0%2C74.3%20L230.0%2C74.61%20L225.0%2C74.26%20L220.0%2C73.14%20L215.0%2C71.46%20L210.0%2C69.7%20L205.0%2C68.31%20L200.0%2C67.58%20L195.0%2C67.46%20L190.0%2C67.6%20L185.0%2C67.6%20L180.0%2C67.14%20L175.0%2C66.23%20L170.0%2C65.17%20L165.0%2C64.44%20L160.0%2C64.41%20L155.0%2C65.21%20L150.0%2C66.62%20L145.0%2C68.18%20L140.0%2C69.43%20L135.0%2C70.1%20L130.0%2C70.23%20L125.0%2C70.15%20L120.0%2C70.29%20L115.0%2C70.95%20L110.0%2C72.12%20L105.0%2C73.49%20L100.0%2C74.59%20L95.0%2C75.03%20L90.0%2C74.68%20L85.0%2C73.75%20L80.0%2C72.68%20L75.0%2C71.93%20L70.0%2C71.77%20L65.0%2C72.15%20L60.0%2C72.72%20L55.0%2C73.06%20L50.0%2C72.87%20L45.0%2C72.13%20L40.0%2C71.15%20L35.0%2C70.4%20L30.0%2C70.26%20L25.0%2C70.45%20L20.0%2C69.21%20L15.0%2C67.45%20L10.0%2C64.65%20L5.0%2C60.42%20L0.0%2C56.0%20Z%20M94.9%2C38.45%20L106.1%2C40.1825%20L106.1%2C61.55%20L94.9%2C60.395%20Z%20M139.2%2C41.18%20L133.8%2C42.503%20L133.8%2C58.82%20L139.2%2C57.938%20Z%20M174.7%2C36.98%20L188.3%2C38.933%20L188.3%2C63.02%20L174.7%2C61.718%20Z%20M205.3%2C42.02%20L201.7%2C43.217%20L201.7%2C57.98%20L205.3%2C57.182%20Z%20M231%2C39.5%20L241%2C41.075%20L241%2C60.5%20L231%2C59.45%20Z%20M257.25%2C42.86%20L249.75%2C43.931%20L249.75%2C57.14%20L257.25%2C56.426%20Z%20M140%2C13.6%20C164%2C15.3%20196%2C18.36%20220%2C17.68%20C196%2C22.44%20164%2C21.42%20140%2C20.4%20Z%20M168%2C10.4%20C187.8%2C11.7%20214.2%2C14.04%20234%2C13.52%20C214.2%2C17.16%20187.8%2C16.38%20168%2C15.6%20Z%20M198%2C81.9%20C214.2%2C83.45%20235.8%2C86.24%20252%2C85.62%20C235.8%2C89.96%20214.2%2C89.03%20198%2C88.1%20Z%20M226%2C85.6%20C247.6%2C86.8%20276.4%2C88.96%20298%2C88.48%20C276.4%2C91.84%20247.6%2C91.12%20226%2C90.4%20Z%22%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  will-change:transform,opacity;
+}
+@keyframes paint-sweep{
+  0%  {transform:translate3d(-112%,0,0) rotate(-.6deg);opacity:0}
+  14% {opacity:1}
+  62% {opacity:.95}
+  100% {transform:translate3d(96%,0,0) rotate(-.6deg);opacity:0}
+}
+/* one pass on hover or keyboard focus. on touch the same pass plays once on tap
+   and settles back to nothing, so it never sits over the label. */
+.cat:hover::before,.cat:focus-visible::before,
+.trad-index a:hover::before,.trad-index a:focus-visible::before{
+  animation:paint-sweep .76s cubic-bezier(.22,.61,.36,1) 1 both;
+}
+.cat:active::before,.trad-index a:active::before{
+  animation:paint-sweep .55s cubic-bezier(.3,.6,.4,1) 1 both;
+}
+
+/* small controls: a thin painted stroke draws itself along the bottom edge,
+   left to right, instead of a full pass across the fill. It never crosses the
+   label and it stays inside the control's shape. */
+.btn,.link-arrow,.link-quiet,.inline-link,.nav-link,.menu a,
+.footer-links a,.socials a,.crumbs a,.strip-links a:not(.btn){
+  position:relative;isolation:isolate;overflow:hidden;
+}
+.link-arrow,.link-quiet,.inline-link,.footer-links a,.crumbs a{display:inline-block}
+.btn::after,.link-arrow::after,.link-quiet::after,.inline-link::after,
+.nav-link::after,.menu a::after,.footer-links a::after,.socials a::after,
+.crumbs a::after,.strip-links a:not(.btn)::after{
+  content:"";position:absolute;pointer-events:none;z-index:0;opacity:0;
+  background-image:linear-gradient(90deg, rgba(198,152,86,.95), rgba(198,152,86,.8) 60%, rgba(198,152,86,.6));
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%2014%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22s%22%20x%3D%22-20%25%22%20y%3D%22-120%25%22%20width%3D%22140%25%22%20height%3D%22340%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.35%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20filter%3D%22url%28%23s%29%22%20d%3D%22M0.0%2C6.56%20L6.0%2C6.21%20L12.0%2C5.94%20L18.0%2C5.51%20L24.0%2C4.98%20L30.0%2C4.66%20L36.0%2C4.51%20L42.0%2C4.63%20L48.0%2C4.99%20L54.0%2C5.45%20L60.0%2C5.81%20L66.0%2C5.92%20L72.0%2C5.7%20L78.0%2C5.21%20L84.0%2C4.63%20L90.0%2C4.15%20L96.0%2C3.92%20L102.0%2C3.98%20L108.0%2C4.24%20L114.0%2C4.52%20L120.0%2C4.64%20L126.0%2C4.49%20L132.0%2C4.08%20L138.0%2C3.54%20L144.0%2C3.06%20L150.0%2C2.82%20L156.0%2C2.91%20L162.0%2C3.28%20L168.0%2C3.78%20L174.0%2C4.22%20L180.0%2C4.43%20L186.0%2C4.37%20L192.0%2C4.11%20L198.0%2C3.81%20L204.0%2C3.66%20L210.0%2C3.8%20L216.0%2C4.22%20L222.0%2C4.81%20L228.0%2C5.38%20L234.0%2C5.74%20L240.0%2C5.78%20L246.0%2C5.53%20L252.0%2C5.12%20L258.0%2C4.75%20L264.0%2C4.59%20L270.0%2C4.7%20L276.0%2C5.13%20L282.0%2C5.8%20L288.0%2C6.28%20L294.0%2C6.59%20L300.0%2C6.88%20L300.0%2C7.69%20L294.0%2C8.46%20L288.0%2C9.27%20L282.0%2C10.07%20L276.0%2C10.78%20L270.0%2C11.05%20L264.0%2C10.98%20L258.0%2C10.75%20L252.0%2C10.4%20L246.0%2C10.06%20L240.0%2C9.79%20L234.0%2C9.66%20L228.0%2C9.68%20L222.0%2C9.81%20L216.0%2C9.98%20L210.0%2C10.1%20L204.0%2C10.09%20L198.0%2C9.92%20L192.0%2C9.59%20L186.0%2C9.15%20L180.0%2C8.71%20L174.0%2C8.36%20L168.0%2C8.17%20L162.0%2C8.18%20L156.0%2C8.37%20L150.0%2C8.7%20L144.0%2C9.05%20L138.0%2C9.35%20L132.0%2C9.52%20L126.0%2C9.54%20L120.0%2C9.43%20L114.0%2C9.26%20L108.0%2C9.12%20L102.0%2C9.09%20L96.0%2C9.22%20L90.0%2C9.51%20L84.0%2C9.92%20L78.0%2C10.37%20L72.0%2C10.76%20L66.0%2C11.0%20L60.0%2C11.05%20L54.0%2C10.9%20L48.0%2C10.6%20L42.0%2C10.25%20L36.0%2C9.92%20L30.0%2C9.71%20L24.0%2C9.65%20L18.0%2C9.49%20L12.0%2C9.16%20L6.0%2C8.57%20L0.0%2C7.6%20Z%20M73.2%2C5.44%20L76.8%2C5.908%20L76.8%2C8.56%20L73.2%2C8.248%20Z%20M139.4%2C5.7%20L142.6%2C6.09%20L142.6%2C8.3%20L139.4%2C8.04%20Z%20M205.1%2C5.57%20L208.9%2C5.999%20L208.9%2C8.43%20L205.1%2C8.144%20Z%22%2F%3E%3C%2Fsvg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%2014%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22s%22%20x%3D%22-20%25%22%20y%3D%22-120%25%22%20width%3D%22140%25%22%20height%3D%22340%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%220.35%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20filter%3D%22url%28%23s%29%22%20d%3D%22M0.0%2C6.56%20L6.0%2C6.21%20L12.0%2C5.94%20L18.0%2C5.51%20L24.0%2C4.98%20L30.0%2C4.66%20L36.0%2C4.51%20L42.0%2C4.63%20L48.0%2C4.99%20L54.0%2C5.45%20L60.0%2C5.81%20L66.0%2C5.92%20L72.0%2C5.7%20L78.0%2C5.21%20L84.0%2C4.63%20L90.0%2C4.15%20L96.0%2C3.92%20L102.0%2C3.98%20L108.0%2C4.24%20L114.0%2C4.52%20L120.0%2C4.64%20L126.0%2C4.49%20L132.0%2C4.08%20L138.0%2C3.54%20L144.0%2C3.06%20L150.0%2C2.82%20L156.0%2C2.91%20L162.0%2C3.28%20L168.0%2C3.78%20L174.0%2C4.22%20L180.0%2C4.43%20L186.0%2C4.37%20L192.0%2C4.11%20L198.0%2C3.81%20L204.0%2C3.66%20L210.0%2C3.8%20L216.0%2C4.22%20L222.0%2C4.81%20L228.0%2C5.38%20L234.0%2C5.74%20L240.0%2C5.78%20L246.0%2C5.53%20L252.0%2C5.12%20L258.0%2C4.75%20L264.0%2C4.59%20L270.0%2C4.7%20L276.0%2C5.13%20L282.0%2C5.8%20L288.0%2C6.28%20L294.0%2C6.59%20L300.0%2C6.88%20L300.0%2C7.69%20L294.0%2C8.46%20L288.0%2C9.27%20L282.0%2C10.07%20L276.0%2C10.78%20L270.0%2C11.05%20L264.0%2C10.98%20L258.0%2C10.75%20L252.0%2C10.4%20L246.0%2C10.06%20L240.0%2C9.79%20L234.0%2C9.66%20L228.0%2C9.68%20L222.0%2C9.81%20L216.0%2C9.98%20L210.0%2C10.1%20L204.0%2C10.09%20L198.0%2C9.92%20L192.0%2C9.59%20L186.0%2C9.15%20L180.0%2C8.71%20L174.0%2C8.36%20L168.0%2C8.17%20L162.0%2C8.18%20L156.0%2C8.37%20L150.0%2C8.7%20L144.0%2C9.05%20L138.0%2C9.35%20L132.0%2C9.52%20L126.0%2C9.54%20L120.0%2C9.43%20L114.0%2C9.26%20L108.0%2C9.12%20L102.0%2C9.09%20L96.0%2C9.22%20L90.0%2C9.51%20L84.0%2C9.92%20L78.0%2C10.37%20L72.0%2C10.76%20L66.0%2C11.0%20L60.0%2C11.05%20L54.0%2C10.9%20L48.0%2C10.6%20L42.0%2C10.25%20L36.0%2C9.92%20L30.0%2C9.71%20L24.0%2C9.65%20L18.0%2C9.49%20L12.0%2C9.16%20L6.0%2C8.57%20L0.0%2C7.6%20Z%20M73.2%2C5.44%20L76.8%2C5.908%20L76.8%2C8.56%20L73.2%2C8.248%20Z%20M139.4%2C5.7%20L142.6%2C6.09%20L142.6%2C8.3%20L139.4%2C8.04%20Z%20M205.1%2C5.57%20L208.9%2C5.999%20L208.9%2C8.43%20L205.1%2C8.144%20Z%22%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  transform:scaleX(0);transform-origin:left center;
+  transition:opacity .22s ease, transform .42s cubic-bezier(.22,.61,.36,1);
+}
+/* pills: inset from the rounded ends */
+.btn::after{left:18px;right:18px;bottom:8px;height:6px}
+/* birdseed pills carry a deeper line so it reads on the fill */
+/* text links: a line under the words */
+.link-arrow::after,.link-quiet::after,.inline-link::after,.nav-link::after,
+.menu a::after,.footer-links a::after,.socials a::after,.crumbs a::after,
+.strip-links a:not(.btn)::after{
+  left:0;right:2px;bottom:0;height:4px;
+  background-image:linear-gradient(90deg, rgba(226,194,142,.95), rgba(226,194,142,.75) 60%, rgba(226,194,142,.55));
+}
+.btn-ink::after,.btn-gold::after,.nav .btn::after{
+  background-image:linear-gradient(90deg, rgba(58,42,18,.6), rgba(58,42,18,.46) 60%, rgba(58,42,18,.32));
+}
+.btn:hover::after,.btn:focus-visible::after,
+.link-arrow:hover::after,.link-arrow:focus-visible::after,
+.link-quiet:hover::after,.link-quiet:focus-visible::after,
+.inline-link:hover::after,.inline-link:focus-visible::after,
+.nav-link:hover::after,.nav-link:focus-visible::after,
+.menu a:hover::after,.menu a:focus-visible::after,
+.footer-links a:hover::after,.footer-links a:focus-visible::after,
+.socials a:hover::after,.socials a:focus-visible::after,
+.crumbs a:hover::after,.crumbs a:focus-visible::after,
+.strip-links a:not(.btn):hover::after,.strip-links a:not(.btn):focus-visible::after{
+  opacity:1;transform:scaleX(1);
+}
+/* press: the stroke draws again, quicker and a touch heavier */
+.btn:active::after,.link-arrow:active::after,.link-quiet:active::after,
+.inline-link:active::after,.nav-link:active::after,.menu a:active::after,
+.footer-links a:active::after,.socials a:active::after,.crumbs a:active::after,
+.strip-links a:not(.btn):active::after{
+  opacity:1;transform:scaleX(1) scaleY(1.6);
+  transition:opacity .12s ease, transform .18s cubic-bezier(.3,.6,.4,1);
+}
+/* the contact strip is the quote target now */
+.strip{scroll-margin-top:96px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  .cat::before,.trad-index a::before{display:none;animation:none}
+  .btn::after,.link-arrow::after,.link-quiet::after,.inline-link::after,
+  .nav-link::after,.menu a::after,.footer-links a::after,.socials a::after,
+  .crumbs a::after,.strip-links a:not(.btn)::after{
+    display:none;animation:none;transition:none
+  }
+  html{scroll-behavior:auto}
+}
+
+/* ---- display face + painted swash ---- */
+.hero h1{font-family:"Fraunces","Archivo",Georgia,serif;font-weight:600;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.028em}
+.hero h1 .swash{
+  display:inline-block;width:1.35em;height:.36em;margin-left:.04em;
+  vertical-align:baseline;transform:translateY(-.03em) rotate(-2deg);
+  background-image:linear-gradient(90deg, rgba(226,194,142,.98), rgba(226,194,142,.86) 62%, rgba(226,194,142,.55));
+  -webkit-mask-image:url("../swash.png");mask-image:url("../swash.png");
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  transform-origin:left center;
+  animation:swashIn 1.1s cubic-bezier(.22,.61,.36,1) .55s both;
+}
+@keyframes swashIn{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero h1 .swash{animation:none;clip-path:none}}
+@media (max-width:600px){.hero h1 .swash{width:1.15em;height:.31em;margin-left:.03em;transform:translateY(-.02em) rotate(-2deg)}}
+
+/* the hero headline is the company name now: one line on desktop, two on a phone,
+   same face and weight, sized to hold the space the two-line headline did */
+.hero h1{font-size:clamp(46px,7.2vw,104px);line-height:.96;letter-spacing:-.032em}
+.hero-actions{margin-top:34px}
+@media (max-width:900px){
+  .hero h1{font-size:clamp(42px,8.6vw,72px);line-height:1.0;letter-spacing:-.026em}
+}
+@media (max-width:600px){
+  .hero h1{font-size:clamp(38px,11.4vw,56px);line-height:1.02;letter-spacing:-.022em}
+  .hero-actions{margin-top:26px}
+}
+
+/* ---- direction E: brush marker lettering ---- */
+.hero h1.painted{
+  font-family:"Permanent Marker","Fraunces",Georgia,serif;font-weight:400;
+  font-variation-settings:normal;letter-spacing:-.004em;
+  filter:url(#brushEdge);
+}
+.hero h1.painted .w{display:inline-block;white-space:nowrap}
+.hero h1.painted .l{
+  display:inline-block;white-space:pre;
+  transform:rotate(var(--r,0deg)) translateY(var(--y,0em));
+  transform-origin:50% 88%;
+  -webkit-mask-image:url("../grain.png");mask-image:url("../grain.png");
+  -webkit-mask-size:150px 150px;mask-size:150px 150px;
+  -webkit-mask-repeat:repeat;mask-repeat:repeat;
+}
+.hero h1.painted{font-size:clamp(40px,6.65vw,96px)}
+@media (max-width:900px){
+  .hero h1.painted{font-size:clamp(36px,7.6vw,64px)}
+}
+@media (max-width:600px){
+  .hero h1.painted{font-size:clamp(30px,9.6vw,46px)}
+  .hero h1.painted .w{display:block}
+  .hero h1.painted .w:nth-child(1),
+  .hero h1.painted .w:nth-child(2){display:inline-block}
+}
+.hero h1.painted .swash{margin-left:-.02em;transform:translateY(.01em) rotate(-2deg)}
+@media (prefers-reduced-motion:reduce){.hero h1.painted{filter:none}}
+
+/* hero: taller than the viewport so more of the painting shows, and the picture
+   lifts away as the page scrolls instead of sitting there clipped */
+.hero{min-height:max(calc(100svh - 76px), min(76vw, 1150px))}
+.hero-media{inset:-18% 0 -14% 0} /* the extra at the bottom is what the
+   parallax lift would otherwise expose as a black band under the photo */
+.hero-media img{object-position:50% 46%}
+@media (max-width:900px){
+  .hero{min-height:max(calc(100svh - 64px), 108vw)}
+}
+
+/* ---- quote form: a real form instead of a mailto link ---- */
+.qm{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;
+  padding:clamp(14px,4vh,48px) 16px;overflow:auto;background:rgba(24,19,12,.72);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.qm.is-open{display:flex}
+.qm-panel{position:relative;width:100%;max-width:580px;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,36px);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.9);color:var(--ink)}
+.qm-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;
+  background:transparent;border:1px solid var(--line);color:var(--ink-2);font-size:19px;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .18s,color .18s}
+.qm-close:hover{border-color:var(--ink);color:var(--ink)}
+.qm h2{font-family:"Permanent Marker","Fraunces",Georgia,serif;font-weight:400;font-size:clamp(26px,4.4vw,34px);
+  line-height:1.1;margin:0 0 6px;letter-spacing:-.004em}
+.qm h2 .qm-swash{display:inline-block;width:1.15em;height:.3em;margin-left:.06em;vertical-align:baseline;
+  transform:translateY(-.02em) rotate(-2deg);
+  background-image:linear-gradient(90deg,rgba(226,194,142,.98),rgba(226,194,142,.55));
+  -webkit-mask-image:url("/swash.png");mask-image:url("/swash.png");
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.qm .qm-sub{margin:0 0 22px;color:var(--ink-2);font-size:14.5px;max-width:44ch}
+.qm .qm-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.qm .qm-row{grid-template-columns:1fr}}
+.qm .field{margin:0 0 14px}
+.qm .field label{display:block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+.qm .field input,.qm .field select,.qm .field textarea{width:100%;box-sizing:border-box;font-family:inherit;
+  font-size:15px;padding:12px 14px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(242,231,208,.05);color:var(--ink);transition:border-color .18s,background .18s}
+.qm .field textarea{min-height:112px;resize:vertical}
+.qm .field input:focus,.qm .field select:focus,.qm .field textarea:focus{
+  outline:none;border-color:var(--accent);background:rgba(242,231,208,.08)}
+.qm .field input::placeholder,.qm .field textarea::placeholder{color:var(--muted)}
+.qm .field select option{background:var(--surface);color:var(--ink)}
+.qm .qm-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.qm-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.qm .qm-send{background:var(--cream);color:#2A2115;border:0;height:50px;padding:0 26px;border-radius:999px;
+  font-family:inherit;font-size:14.5px;font-weight:500;cursor:pointer;transition:background .18s,opacity .18s}
+.qm .qm-send:hover{background:#FFF8EA}
+.qm .qm-send[disabled]{opacity:.55;cursor:default}
+.qm .qm-alt{font-size:13px;color:var(--muted)}
+.qm .qm-alt a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.qm .qm-alt a:hover{color:var(--ink);border-color:var(--ink)}
+.qm .qm-err{margin:14px 0 0;padding:11px 13px;border-radius:9px;font-size:14px;
+  background:rgba(196,86,58,.14);border:1px solid rgba(196,86,58,.45);color:#F3D2C6;display:none}
+.qm .qm-err.is-on{display:block}
+.qm-done{text-align:left;padding:6px 0 2px}
+.qm-done .qm-tick{width:46px;height:46px;border-radius:50%;border:1px solid var(--accent);
+  color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 0 16px}
+.qm-done h3{font-family:"Permanent Marker","Fraunces",Georgia,serif;font-weight:400;
+  font-size:clamp(23px,3.8vw,29px);margin:0 0 10px;line-height:1.15}
+.qm-done p{margin:0 0 8px;color:var(--ink-2);font-size:15px;max-width:44ch}
+.qm-done .qm-again{margin-top:18px;display:inline-block;font-size:13.5px;color:var(--muted);
+  background:none;border:0;border-bottom:1px solid var(--line);padding:0 0 2px;cursor:pointer;font-family:inherit}
+.qm-done .qm-again:hover{color:var(--ink);border-color:var(--ink)}
+body.qm-open{overflow:hidden}
+
+/* ---- final pick: Alex Brush headline with a painted brush tail ---- */
+.hero h1.painted{
+  font-family:"Alex Brush","Permanent Marker",cursive;font-weight:400;
+  font-variation-settings:normal;letter-spacing:0;filter:none;
+}
+.hero h1.painted .brush{
+  display:inline-block;width:2em;height:auto;margin-left:.06em;
+  vertical-align:baseline;transform:translateY(.12em) rotate(-2deg);
+}
+@media (max-width:600px){
+  .hero h1.painted .brush{width:1.75em;margin-left:.05em;transform:translateY(.1em) rotate(-2deg)}
+}
+@media (max-width:600px){
+  .hero h1.painted .w{display:inline-block}
+}
+
+/* hidden svg filter definitions used by the painted headline */
+.filter-defs{position:absolute}
+
+/* phone link inside the quote form's thank-you panel */
+.qm-done .qm-tel{color:var(--ink-2)}

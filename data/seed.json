@@ -1,0 +1,485 @@
+{
+ "version": 1,
+ "currency": "USD",
+ "categories": [
+  {
+   "slug": "coptic",
+   "title": "Coptic art",
+   "works": [
+    {
+     "id": "w-coptic-00",
+     "src": "/assets/work/coptic-00.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-coptic-01",
+     "src": "/assets/work/coptic-01.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-coptic-02",
+     "src": "/assets/work/coptic-02.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-coptic-03",
+     "src": "/assets/work/coptic-03.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-coptic-04",
+     "src": "/assets/work/coptic-04.jpg",
+     "forSale": false,
+     "priceMinor": null
+    }
+   ]
+  },
+  {
+   "slug": "italy",
+   "title": "Italy art",
+   "works": [
+    {
+     "id": "w-italy-00",
+     "src": "/assets/work/italy-00.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-01",
+     "src": "/assets/work/italy-01.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-02",
+     "src": "/assets/work/italy-02.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-03",
+     "src": "/assets/work/italy-03.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-04",
+     "src": "/assets/work/italy-04.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-05",
+     "src": "/assets/work/italy-05.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-06",
+     "src": "/assets/work/italy-06.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-07",
+     "src": "/assets/work/italy-07.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-08",
+     "src": "/assets/work/italy-08.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-09",
+     "src": "/assets/work/italy-09.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-10",
+     "src": "/assets/work/italy-10.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-11",
+     "src": "/assets/work/italy-11.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-12",
+     "src": "/assets/work/italy-12.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-13",
+     "src": "/assets/work/italy-13.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-14",
+     "src": "/assets/work/italy-14.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-15",
+     "src": "/assets/work/italy-15.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-16",
+     "src": "/assets/work/italy-16.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-17",
+     "src": "/assets/work/italy-17.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-18",
+     "src": "/assets/work/italy-18.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-19",
+     "src": "/assets/work/italy-19.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-20",
+     "src": "/assets/work/italy-20.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-21",
+     "src": "/assets/work/italy-21.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-22",
+     "src": "/assets/work/italy-22.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-23",
+     "src": "/assets/work/italy-23.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-24",
+     "src": "/assets/work/italy-24.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-25",
+     "src": "/assets/work/italy-25.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-italy-26",
+     "src": "/assets/work/italy-26.jpg",
+     "forSale": false,
+     "priceMinor": null
+    }
+   ]
+  },
+  {
+   "slug": "byzantine",
+   "title": "Byzantine art",
+   "works": [
+    {
+     "id": "w-byzantine-00",
+     "src": "/assets/work/byzantine-00.jpg",
+     "forSale": false,
+     "priceMinor": null
+    }
+   ]
+  },
+  {
+   "slug": "mosaic",
+   "title": "Mosaic art",
+   "works": [
+    {
+     "id": "w-mosaic-00",
+     "src": "/assets/work/mosaic-00.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-mosaic-01",
+     "src": "/assets/work/mosaic-01.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-mosaic-02",
+     "src": "/assets/work/mosaic-02.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-mosaic-03",
+     "src": "/assets/work/mosaic-03.jpg",
+     "forSale": false,
+     "priceMinor": null
+    }
+   ]
+  },
+  {
+   "slug": "portraits",
+   "title": "Portraits",
+   "works": [
+    {
+     "id": "w-portraits-00",
+     "src": "/assets/work/portraits-00.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-01",
+     "src": "/assets/work/portraits-01.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-02",
+     "src": "/assets/work/portraits-02.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-03",
+     "src": "/assets/work/portraits-03.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-04",
+     "src": "/assets/work/portraits-04.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-05",
+     "src": "/assets/work/portraits-05.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-06",
+     "src": "/assets/work/portraits-06.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-07",
+     "src": "/assets/work/portraits-07.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-08",
+     "src": "/assets/work/portraits-08.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-09",
+     "src": "/assets/work/portraits-09.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-10",
+     "src": "/assets/work/portraits-10.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-11",
+     "src": "/assets/work/portraits-11.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-12",
+     "src": "/assets/work/portraits-12.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-13",
+     "src": "/assets/work/portraits-13.jpg",
+     "forSale": true,
+     "priceMinor": null
+    },
+    {
+     "id": "w-portraits-14",
+     "src": "/assets/work/portraits-14.jpg",
+     "forSale": false,
+     "priceMinor": null
+    }
+   ]
+  },
+  {
+   "slug": "various",
+   "title": "Various artworks",
+   "works": [
+    {
+     "id": "w-various-00",
+     "src": "/assets/work/various-00.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-01",
+     "src": "/assets/work/various-01.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-02",
+     "src": "/assets/work/various-02.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-03",
+     "src": "/assets/work/various-03.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-04",
+     "src": "/assets/work/various-04.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-05",
+     "src": "/assets/work/various-05.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-06",
+     "src": "/assets/work/various-06.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-07",
+     "src": "/assets/work/various-07.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-08",
+     "src": "/assets/work/various-08.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-09",
+     "src": "/assets/work/various-09.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-10",
+     "src": "/assets/work/various-10.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-11",
+     "src": "/assets/work/various-11.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-12",
+     "src": "/assets/work/various-12.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-13",
+     "src": "/assets/work/various-13.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-14",
+     "src": "/assets/work/various-14.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-15",
+     "src": "/assets/work/various-15.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-16",
+     "src": "/assets/work/various-16.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-17",
+     "src": "/assets/work/various-17.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-18",
+     "src": "/assets/work/various-18.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-19",
+     "src": "/assets/work/various-19.jpg",
+     "forSale": false,
+     "priceMinor": null
+    },
+    {
+     "id": "w-various-20",
+     "src": "/assets/work/various-20.jpg",
+     "forSale": false,
+     "priceMinor": null
+    }
+   ]
+  },
+  {
+   "slug": "ready-for-sale",
+   "title": "Ready for sale",
+   "works": []
+  }
+ ]
+}

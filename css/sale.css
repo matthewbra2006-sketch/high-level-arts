@@ -1,0 +1,12 @@
+/* Ready for sale - grid of priced works */
+.sale-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:34px}
+.sale-item{display:flex;flex-direction:column;gap:12px}
+.sale-item .tile{display:block}
+.sale-item img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#272015}
+.sale-meta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sale-meta strong{display:block;color:#f7e8ca;font-size:1.05rem}
+.sale-meta small{color:#efdcb9;display:block;margin-bottom:2px}
+.sale-meta .btn{white-space:nowrap}
+.sale-empty{color:#efdcb9;font-size:1.02rem;margin:0}
+@media(max-width:850px){.sale-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.sale-grid{grid-template-columns:1fr;row-gap:26px}}
