@@ -1,7 +1,5 @@
 'use strict';
-/* Shared Firebase helpers for the Bola Artist API.
-   Firestore is read publicly (the gallery is the website) and written only by
-   the two admin addresses, which the security rules enforce as well. */
+/* Shared Firebase helpers for the Bola Artist API. */
 const crypto = require('crypto');
 
 const PROJECT = 'bola-artist-gallery';
@@ -39,6 +37,12 @@ function dec(v) {
   return null;
 }
 
+function encFields(obj) {
+  const out = {};
+  Object.keys(obj).forEach(function (k) { out[k] = enc(obj[k]); });
+  return out;
+}
+
 async function getDoc(path, token) {
   const url = BASE + '/' + path + (token ? '' : '?key=' + API_KEY);
   const res = await fetch(url, token ? { headers: { Authorization: 'Bearer ' + token } } : undefined);
@@ -55,7 +59,7 @@ async function setDoc(path, obj, token) {
   const res = await fetch(BASE + '/' + path, {
     method: 'PATCH',
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fields: enc(obj) })
+    body: JSON.stringify({ fields: encFields(obj) })
   });
   if (!res.ok) throw new Error('firestore write ' + res.status + ' ' + (await res.text()).slice(0, 300));
   return true;
