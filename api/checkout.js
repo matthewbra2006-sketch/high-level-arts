@@ -48,6 +48,47 @@ function baseUrl(req) {
   return proto + '://' + host;
 }
 
+/* The site's own palette, applied through Stripe's Checkout branding settings.
+   Stripe styles the inside of the form itself; these are the controls it gives
+   us: one background, one button colour, the corner shape, the face and the
+   name at the top. Cream is the site's ink colour, so the form reads as a
+   cream card on the sand panel, and dark text stays readable. */
+const THEME = {
+  background_color: '#F5EBD6',  // cream
+  button_color: '#E2C28E',      // Birdseed gold
+  border_style: 'pill',         // the site's pill buttons
+  display_name: 'High Level Arts',
+  font_family: 'inter'          // the site's body face
+};
+
+/* Stripe renamed the embedded UI mode at some point (`embedded` became
+   `embedded_page`), and an account created later defaults to the newer API
+   version. Try the current name first, then the older one, and drop the theme
+   rather than lose the sale if that account's version rejects it. */
+async function createSession(base) {
+  const attempts = [
+    { ui: 'embedded_page', theme: THEME },
+    { ui: 'embedded', theme: THEME },
+    { ui: 'embedded_page', theme: null },
+    { ui: 'embedded', theme: null }
+  ];
+  let last = null;
+  for (let i = 0; i < attempts.length; i++) {
+    const body = Object.assign({}, base, { ui_mode: attempts[i].ui });
+    if (attempts[i].theme) body.branding_settings = attempts[i].theme;
+    try {
+      return await stripe.request('POST', '/checkout/sessions', body);
+    } catch (e) {
+      last = e;
+      // Only a rejected request shape is worth retrying; a key or account
+      // problem will not be fixed by trying another shape.
+      if (e.status !== 400) throw e;
+      console.error('checkout: attempt', i + 1, 'rejected -', e.message || '');
+    }
+  }
+  throw last;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
@@ -99,8 +140,7 @@ module.exports = async function handler(req, res) {
   const image = typeof hit.work.src === 'string' && /^\/[^\s]+$/.test(hit.work.src) ? here + hit.work.src : '';
 
   try {
-    const session = await stripe.request('POST', '/checkout/sessions', {
-      ui_mode: 'embedded',
+    const session = await createSession({
       mode: 'payment',
       locale: 'auto',
       line_items: [{
