@@ -28,16 +28,34 @@
     }).join('');
   }
 
+  /* A work gets a Buy button only when it has both a price and a payment link.
+     The link is the seller's own Stripe Payment Link, opened in a new tab, so
+     the site itself never handles a card or a key. */
+  function buyHref(w) {
+    if (typeof w.priceMinor !== 'number') return '';
+    var link = typeof w.paymentLink === 'string' ? w.paymentLink.trim() : '';
+    return /^https:\/\/[^\s]+$/i.test(link) ? link : '';
+  }
+
   function saleItems(list) {
     if (!list.length) return '<p class="sale-empty">Nothing is for sale right now. Ask about any piece in the galleries and I will tell you what it costs.</p>';
     return list.map(function (item, i) {
-      var w = item.work, title = item.title;
+      var w = item.work, title = item.title, buy = buyHref(w);
+      var ask = buy
+        ? '<a class="btn btn-sm btn-ask" href="/index.html#contact">Ask about this piece</a>'
+        : '<a class="btn btn-sm btn-ink" href="/index.html#contact">Ask about this piece</a>';
+      var pay = buy
+        ? '<a class="btn btn-sm btn-gold btn-buy" href="' + esc(buy) + '" target="_blank" rel="noopener noreferrer">' +
+          'Buy this piece<span class="sr-only"> (opens Stripe in a new tab)</span></a>'
+        : '';
       return '<article class="sale-item"><a class="tile reveal" href="#" data-lb="' + esc(w.src) + '" data-cap="' +
         esc(title) + '" role="button" aria-label="Open artwork ' + (i + 1) + '"><span class="frame"><img src="' +
         esc(w.src) + '" alt="' + esc(title) + ' by Bola Artist" loading="lazy"></span></a>' +
         '<div class="sale-meta"><div><small>' + esc(title) + ' &middot; Artwork ' + (i + 1) + '</small><strong>' +
         esc(priceText(w.priceMinor)) + '</strong></div>' +
-        '<a class="btn btn-sm btn-ink" href="/index.html#contact">Ask about this piece</a></div></article>';
+        '<div class="sale-actions">' + pay + ask + '</div></div>' +
+        (buy ? '<small class="pay-note">Card payment is handled by Stripe, in a new tab.</small>' : '') +
+        '</article>';
     }).join('');
   }
 
