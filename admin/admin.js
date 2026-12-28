@@ -4,6 +4,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var list = $('#works'), galleries = $('#galleries'), status = $('#status');
   var state = null, auth = null, busy = false, pendingKey = 'bola-sign-in-email';
+  var payOn = null; // null until /api/checkout answers: is card payment connected?
 
   function feedback(text, bad) {
     status.textContent = text || '';
@@ -98,10 +99,16 @@
       var buyState = document.createElement('p');
       buyState.className = 'buy-state';
       var hasPrice = typeof work.priceMinor === 'number';
-      buyState.textContent = hasPrice
-        ? 'Buy button is showing on the site: card payment opens on the page.'
-        : 'No Buy button yet. Set a price to show it.';
-      if (hasPrice) buyState.classList.add('on');
+      if (!hasPrice) {
+        buyState.textContent = 'No Buy button yet. Set a price to show it.';
+      } else if (payOn === true) {
+        buyState.textContent = 'Buy button is showing on the site: card payment opens on the page.';
+        buyState.classList.add('on');
+      } else if (payOn === false) {
+        buyState.textContent = 'Price saved. No Buy button until card payment is connected.';
+      } else {
+        buyState.textContent = 'Price saved. Checking whether card payment is connected…';
+      }
       row.append(buyState);
 
       var controls = document.createElement('div');
@@ -257,6 +264,8 @@
       .then(function (r) { return r.json(); })
       .then(function (json) {
         box.hidden = false;
+        payOn = Boolean(json && json.enabled);
+        if (state) draw();
         if (json && json.enabled) {
           box.textContent = json.mode === 'live'
             ? 'Card payment is connected: buyers pay on the site.'
@@ -267,7 +276,7 @@
           box.className = 'hint pay-state';
         }
       })
-      .catch(function () {});
+      .catch(function () { payOn = false; if (state) draw(); });
   }
 
   function boot() {
