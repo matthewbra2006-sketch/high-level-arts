@@ -28,25 +28,22 @@
     }).join('');
   }
 
-  /* A work gets a Buy button only when it has both a price and a payment link.
-     The link is the seller's own Stripe Payment Link, opened in a new tab, so
-     the site itself never handles a card or a key. */
-  function buyHref(w) {
-    if (typeof w.priceMinor !== 'number') return '';
-    var link = typeof w.paymentLink === 'string' ? w.paymentLink.trim() : '';
-    return /^https:\/\/[^\s]+$/i.test(link) ? link : '';
+  /* A work gets a Buy button when it has a price. The button opens the payment
+     panel on this page (js/checkout.js); the price is read again on the server,
+     so nothing in the page decides what a piece costs. */
+  function buyable(w) {
+    return typeof w.priceMinor === 'number';
   }
 
   function saleItems(list) {
     if (!list.length) return '<p class="sale-empty">Nothing is for sale right now. Ask about any piece in the galleries and I will tell you what it costs.</p>';
     return list.map(function (item, i) {
-      var w = item.work, title = item.title, buy = buyHref(w);
-      var ask = buy
-        ? '<a class="btn btn-sm btn-ask" href="/index.html#contact">Ask about this piece</a>'
-        : '<a class="btn btn-sm btn-ink" href="/index.html#contact">Ask about this piece</a>';
+      var w = item.work, title = item.title, buy = buyable(w);
+      var ask = '<a class="btn btn-sm ' + (buy ? 'btn-ask' : 'btn-ink') + '" href="/index.html#contact">Ask about this piece</a>';
       var pay = buy
-        ? '<a class="btn btn-sm btn-gold btn-buy" href="' + esc(buy) + '" target="_blank" rel="noopener noreferrer">' +
-          'Buy this piece<span class="sr-only"> (opens Stripe in a new tab)</span></a>'
+        ? '<button class="btn btn-sm btn-gold btn-buy" type="button" data-buy="' + esc(w.id) +
+          '" data-title="' + esc(title) + '" data-price="' + esc(priceText(w.priceMinor)) + '">' +
+          'Buy this piece</button>'
         : '';
       return '<article class="sale-item"><a class="tile reveal" href="#" data-lb="' + esc(w.src) + '" data-cap="' +
         esc(title) + '" role="button" aria-label="Open artwork ' + (i + 1) + '"><span class="frame"><img src="' +
@@ -54,7 +51,7 @@
         '<div class="sale-meta' + (buy ? ' has-buy' : '') + '"><div><small>' + esc(title) + ' &middot; Artwork ' + (i + 1) + '</small><strong>' +
         esc(priceText(w.priceMinor)) + '</strong></div>' +
         '<div class="sale-actions">' + pay + ask + '</div></div>' +
-        (buy ? '<small class="pay-note">Card payment is handled by Stripe, in a new tab.</small>' : '') +
+        (buy ? '<small class="pay-note">Card payment opens here, on this page. Handled by Stripe.</small>' : '') +
         '</article>';
     }).join('');
   }
