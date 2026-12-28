@@ -93,6 +93,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{
 @media (max-width:600px){
   .grid-work,.cats,.cats.three{grid-template-columns:1fr;gap:26px}
 }
+/* the album (work.html) on a phone: two cards per row, the way the galleries sit */
+@media (max-width:600px){
+  .album .cats,.album .cats.three{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .album .cat{padding:8px}
+  .album .cat-body{gap:10px}
+  .album .cat-top{flex-direction:column;align-items:flex-start;gap:3px}
+  .album .cat .frame{aspect-ratio:3/4;height:auto}
+  .album .cat-name{font-size:15px;gap:6px;line-height:1.2}
+  .album .cat-count{font-size:11.5px}
+}
 
 /* about: home section + about page */
 .about-home{padding-top:34px;max-width:780px}
