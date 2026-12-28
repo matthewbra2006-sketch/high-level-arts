@@ -1,6 +1,5 @@
 'use strict';
 const { getDoc } = require('./_lib/fb');
-const link = require('./_lib/link');
 const SEED = require('../data/seed.json');
 
 function view(state) {
@@ -12,13 +11,11 @@ function view(state) {
         slug: c.slug,
         title: c.title,
         works: (c.works || []).map(function (w) {
-          const pay = link.read(w.paymentLink);
           return {
             id: w.id,
             src: w.src,
             forSale: !!w.forSale,
-            priceMinor: typeof w.priceMinor === 'number' ? w.priceMinor : null,
-            paymentLink: pay.ok ? pay.value : null
+            priceMinor: typeof w.priceMinor === 'number' ? w.priceMinor : null
           };
         })
       };
