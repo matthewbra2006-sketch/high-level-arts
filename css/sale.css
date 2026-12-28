@@ -3,7 +3,8 @@
 .sale-item{display:flex;flex-direction:column;gap:12px}
 .sale-item .tile{display:block}
 .sale-item img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#272015}
-.sale-meta{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.sale-meta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sale-meta.has-buy{flex-direction:column;align-items:flex-start;gap:10px}
 .sale-meta strong{display:block;color:#f7e8ca;font-size:1.05rem}
 .sale-meta small{color:#efdcb9;display:block;margin-bottom:2px}
 .sale-meta .btn{white-space:nowrap}
