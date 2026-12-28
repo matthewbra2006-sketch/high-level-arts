@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment — High Level Arts</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=6">
+<link rel="stylesheet" href="../css/sand.css?v=6">
+<link rel="stylesheet" href="../css/checkout.css?v=1">
+<script src="../js/boot.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d0f12'/><text x='16' y='23' font-family='Helvetica,Arial' font-weight='bold' font-size='17' fill='%23fff' text-anchor='middle'>B</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="../index.html" aria-label="High Level Arts home">
+      <span class="name">High Level Arts</span>
+      <span class="sub">Torrance, California</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="../work/ready-for-sale.html">Ready for sale</a>
+      <a class="btn btn-sm btn-ink" href="../index.html#contact">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="wrap pay-done">
+    <div class="pay-card">
+      <h1>Thank you</h1>
+      <p id="payStatus">Checking the payment with Stripe…</p>
+      <div class="pay-lines" id="payLines" hidden></div>
+      <a class="btn btn-ink" href="../work/ready-for-sale.html">Back to the paintings</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <span>&copy; 2026 High Level Arts Inc. &middot; Torrance, California</span>
+    <span class="footer-links"><a href="../work.html">Work</a><a href="../index.html#contact">Contact</a></span>
+  </div>
+</footer>
+<script src="../js/site.js" defer></script>
+<script src="../js/checkout-complete.js" defer></script>
+</body>
+</html>
