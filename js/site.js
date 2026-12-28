@@ -1,4 +1,4 @@
-/* Bola Artist - site behaviour (shared by every page) */
+/* High Level Arts - site behaviour (shared by every page) */
 (function () {
   var burger = document.getElementById('burger');
   var nav = document.getElementById('nav');
