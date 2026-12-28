@@ -15,4 +15,17 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sale-empty{color:#efdcb9;font-size:1.02rem;margin:0}
 @media(max-width:850px){.sale-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:570px){.sale-grid{grid-template-columns:1fr;row-gap:26px}}
+/* Phone: two works per row, like the rest of the gallery, so an 828 px file is
+   never stretched across the whole column. The cells are narrow, so the caption
+   and the buttons are sized to fit inside one cell and the buttons stack. */
+@media(max-width:570px){.sale-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:26px}}
+@media(max-width:570px){
+  .sale-item{gap:8px}
+  .sale-meta{gap:6px}
+  .sale-meta.has-buy{gap:6px}
+  .sale-meta small{font-size:11.5px;line-height:1.3}
+  .sale-meta strong{font-size:15px}
+  .sale-actions{width:100%;gap:6px}
+  .sale-actions .btn{width:100%;height:40px;padding:0 8px;font-size:12px;white-space:normal;line-height:1.15;text-align:center}
+  .pay-note{font-size:11px;line-height:1.35}
+}
