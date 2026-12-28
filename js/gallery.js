@@ -51,7 +51,7 @@
       return '<article class="sale-item"><a class="tile reveal" href="#" data-lb="' + esc(w.src) + '" data-cap="' +
         esc(title) + '" role="button" aria-label="Open artwork ' + (i + 1) + '"><span class="frame"><img src="' +
         esc(w.src) + '" alt="' + esc(title) + ' by Bola Artist" loading="lazy"></span></a>' +
-        '<div class="sale-meta"><div><small>' + esc(title) + ' &middot; Artwork ' + (i + 1) + '</small><strong>' +
+        '<div class="sale-meta' + (buy ? ' has-buy' : '') + '"><div><small>' + esc(title) + ' &middot; Artwork ' + (i + 1) + '</small><strong>' +
         esc(priceText(w.priceMinor)) + '</strong></div>' +
         '<div class="sale-actions">' + pay + ask + '</div></div>' +
         (buy ? '<small class="pay-note">Card payment is handled by Stripe, in a new tab.</small>' : '') +
