@@ -16,3 +16,12 @@
 .sale-empty{color:#efdcb9;font-size:1.02rem;margin:0}
 @media(max-width:850px){.sale-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.sale-grid{grid-template-columns:1fr;row-gap:26px}}
+
+/* Phone: Bola's originals are 828 px wide files. 276 CSS px is the most a 3x
+   phone can show without upscaling them, so on phones the card is capped there
+   and centred, with the painting at its own proportions, instead of stretching
+   the file across the whole column (soft and over-zoomed). */
+@media(max-width:570px){
+  .sale-item{width:100%;max-width:276px;margin:0 auto}
+  .sale-item img{height:auto;aspect-ratio:auto}
+}
