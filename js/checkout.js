@@ -92,7 +92,7 @@
     box.replaceChildren();
   }
 
-  function mountPoint() { return panel.querySelector('#payMount'); }
+  function mountPoint() { return panel ? panel.querySelector('#payMount') : null; }
 
   function resetMount() {
     if (checkout) {
