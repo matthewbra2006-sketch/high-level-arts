@@ -367,3 +367,14 @@ body.qm-open{overflow:hidden}
 
 /* phone link inside the quote form's thank-you panel */
 .qm-done .qm-tel{color:var(--ink-2)}
+
+/* Selected work on a phone: two cards per row, matching the album. */
+@media (max-width:600px){
+  body.is-ready .section .grid-work{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  body.is-ready .section .grid-work .cat{padding:8px}
+  body.is-ready .section .grid-work .cat-body{gap:10px}
+  body.is-ready .section .grid-work .cat-top{flex-direction:column;align-items:flex-start;gap:3px}
+  body.is-ready .section .grid-work .cat .frame{aspect-ratio:3/4;height:auto}
+  body.is-ready .section .grid-work .cat-name{font-size:15px;gap:6px;line-height:1.2}
+  body.is-ready .section .grid-work .cat-count{font-size:11.5px}
+}
