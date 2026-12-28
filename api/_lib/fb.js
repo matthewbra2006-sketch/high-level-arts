@@ -1,5 +1,5 @@
 'use strict';
-/* Shared Firebase helpers for the Bola Artist API. */
+/* Shared Firebase helpers for the High Level Arts API. */
 const crypto = require('crypto');
 
 const PROJECT = 'bola-artist-gallery';
