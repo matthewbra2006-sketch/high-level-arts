@@ -95,50 +95,14 @@
       priceRow.append(priceLabel, save);
       row.append(priceRow);
 
-      var payBox = document.createElement('div');
-      payBox.className = 'field-row pay-box';
-      var linkLabel = document.createElement('label');
-      linkLabel.className = 'pay-link';
-      var pay = document.createElement('input');
-      pay.type = 'url';
-      pay.inputMode = 'url';
-      pay.autocomplete = 'off';
-      pay.spellcheck = false;
-      pay.placeholder = 'https://buy.stripe.com/...';
-      pay.value = typeof work.paymentLink === 'string' ? work.paymentLink : '';
-      pay.disabled = busy;
-      linkLabel.append('Payment link', pay);
-
-      var saveLink = document.createElement('button');
-      saveLink.type = 'button';
-      saveLink.textContent = 'Save link';
-      saveLink.disabled = busy;
-      saveLink.addEventListener('click', function () {
-        var value = pay.value.trim();
-        if (value && !/^https:\/\/[^\s]+$/i.test(value)) {
-          feedback('A payment link has to start with https://', true);
-          pay.focus();
-          return;
-        }
-        change({ op: 'link', slug: c.slug, id: work.id, value: value || null },
-          value ? 'Payment link saved.' : 'Payment link cleared.');
-      });
-
       var buyState = document.createElement('p');
       buyState.className = 'buy-state';
       var hasPrice = typeof work.priceMinor === 'number';
-      var hasLink = typeof work.paymentLink === 'string' && work.paymentLink !== '';
-      buyState.textContent = hasPrice && hasLink
-        ? 'Buy button is showing on the site.'
-        : hasPrice
-          ? 'Price set. Add a payment link to show the Buy button.'
-          : hasLink
-            ? 'Link saved. Add a price to show the Buy button.'
-            : 'No Buy button: it needs a price and a payment link.';
-      if (hasPrice && hasLink) buyState.classList.add('on');
-
-      payBox.append(linkLabel, saveLink, buyState);
-      row.append(payBox);
+      buyState.textContent = hasPrice
+        ? 'Buy button is showing on the site: card payment opens on the page.'
+        : 'No Buy button yet. Set a price to show it.';
+      if (hasPrice) buyState.classList.add('on');
+      row.append(buyState);
 
       var controls = document.createElement('div');
       controls.className = 'controls';
@@ -255,6 +219,7 @@
     $('#login').hidden = true;
     $('#editor').hidden = false;
     draw();
+    paymentState();
   }
 
   function explain(err) {
@@ -283,6 +248,26 @@
       if (e.status === 403) { await auth.signOut(); feedback('This account cannot edit the gallery.', true); }
       else feedback(e.message, true);
     }
+  }
+
+  function paymentState() {
+    var box = $('#payState');
+    if (!box) return;
+    fetch('/api/checkout', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (json) {
+        box.hidden = false;
+        if (json && json.enabled) {
+          box.textContent = json.mode === 'live'
+            ? 'Card payment is connected: buyers pay on the site.'
+            : 'Card payment is in test mode: no real money moves yet.';
+          box.className = 'hint pay-state on';
+        } else {
+          box.textContent = 'Card payment is not connected yet. Buy buttons are hidden until the Stripe keys are added.';
+          box.className = 'hint pay-state';
+        }
+      })
+      .catch(function () {});
   }
 
   function boot() {

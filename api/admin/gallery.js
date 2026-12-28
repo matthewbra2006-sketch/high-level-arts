@@ -1,6 +1,5 @@
 'use strict';
 const { getDoc, setDoc, verifyIdToken, bearer } = require('../_lib/fb');
-const link = require('../_lib/link');
 const SEED = require('../../data/seed.json');
 
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -77,10 +76,6 @@ module.exports = async function handler(req, res) {
       if (!isFinite(n) || n < 1 || n > 100000000) return res.status(400).json({ error: 'bad-price' });
       hit.work.priceMinor = n;
     }
-  } else if (op === 'link') {
-    const pay = link.read(body.value);
-    if (!pay.ok) return res.status(400).json({ error: 'bad-link' });
-    hit.work.paymentLink = pay.value;
   } else if (op === 'move') {
     const dir = body.dir === -1 ? -1 : 1;
     const to = hit.index + dir;
@@ -92,6 +87,12 @@ module.exports = async function handler(req, res) {
   } else {
     return res.status(400).json({ error: 'unknown-op' });
   }
+
+  /* Card payment moved into the site's own checkout, so a payment link left
+     over from the old editor must not survive a save. */
+  (state.categories || []).forEach(function (c) {
+    (c.works || []).forEach(function (w) { if ('paymentLink' in w) delete w.paymentLink; });
+  });
 
   state.version = (state.version || 0) + 1;
   state.updatedAt = new Date().toISOString();
