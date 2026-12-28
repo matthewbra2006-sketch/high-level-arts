@@ -1,4 +1,4 @@
-/* Bola Artist - fills the galleries, the counts and the Ready for sale section
+/* High Level Arts - fills the galleries, the counts and the Ready for sale section
    from the gallery API. The markup already in the page stays as the fallback. */
 (function () {
   var ICONS = ['coptic', 'italy', 'byzantine', 'mosaic'];
@@ -24,7 +24,7 @@
     return cat.works.map(function (w, i) {
       return '<a class="tile reveal" href="#" data-lb="' + esc(w.src) + '" data-cap="' + esc(title) +
         '" role="button" aria-label="Open artwork ' + (i + 1) + '"><span class="frame"><img src="' +
-        esc(w.src) + '" alt="' + esc(title) + ' by Bola Artist" loading="lazy"></span></a>';
+        esc(w.src) + '" alt="' + esc(title) + ' by Bola" loading="lazy"></span></a>';
     }).join('');
   }
 
@@ -47,7 +47,7 @@
         : '';
       return '<article class="sale-item"><a class="tile reveal" href="#" data-lb="' + esc(w.src) + '" data-cap="' +
         esc(title) + '" role="button" aria-label="Open artwork ' + (i + 1) + '"><span class="frame"><img src="' +
-        esc(w.src) + '" alt="' + esc(title) + ' by Bola Artist" loading="lazy"></span></a>' +
+        esc(w.src) + '" alt="' + esc(title) + ' by Bola" loading="lazy"></span></a>' +
         '<div class="sale-meta' + (buy ? ' has-buy' : '') + '"><div><small>' + esc(title) + ' &middot; Artwork ' + (i + 1) + '</small><strong>' +
         esc(priceText(w.priceMinor)) + '</strong></div>' +
         '<div class="sale-actions">' + pay + ask + '</div></div>' +
