@@ -290,6 +290,11 @@ html{scroll-behavior:smooth}
 @media (max-width:900px){
   .hero{min-height:max(calc(100svh - 64px), 108vw)}
 }
+@media (max-width:600px){
+  /* on a phone the hero is a tall window on a 4:3 photo, so only about a third of
+     the width shows: hold the frame on Bola and his brush instead of the middle */
+  .hero-media img{object-position:24% 46%}
+}
 
 /* ---- quote form: a real form instead of a mailto link ---- */
 .qm{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;
