@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# the editor and the API are not pages for search engines
+Disallow: /admin
+Disallow: /api/
+Disallow: /checkout/
+
 Sitemap: https://high-level-arts.vercel.app/sitemap.xml
