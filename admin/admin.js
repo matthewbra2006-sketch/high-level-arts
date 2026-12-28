@@ -90,7 +90,55 @@
         var value = price.value === '' ? null : Math.round(Number(price.value) * 100);
         change({ op: 'price', slug: c.slug, id: work.id, value: value }, value === null ? 'Price cleared.' : 'Price saved.');
       });
-      row.append(priceLabel, save);
+      var priceRow = document.createElement('div');
+      priceRow.className = 'field-row';
+      priceRow.append(priceLabel, save);
+      row.append(priceRow);
+
+      var payBox = document.createElement('div');
+      payBox.className = 'field-row pay-box';
+      var linkLabel = document.createElement('label');
+      linkLabel.className = 'pay-link';
+      var pay = document.createElement('input');
+      pay.type = 'url';
+      pay.inputMode = 'url';
+      pay.autocomplete = 'off';
+      pay.spellcheck = false;
+      pay.placeholder = 'https://buy.stripe.com/...';
+      pay.value = typeof work.paymentLink === 'string' ? work.paymentLink : '';
+      pay.disabled = busy;
+      linkLabel.append('Payment link', pay);
+
+      var saveLink = document.createElement('button');
+      saveLink.type = 'button';
+      saveLink.textContent = 'Save link';
+      saveLink.disabled = busy;
+      saveLink.addEventListener('click', function () {
+        var value = pay.value.trim();
+        if (value && !/^https:\/\/[^\s]+$/i.test(value)) {
+          feedback('A payment link has to start with https://', true);
+          pay.focus();
+          return;
+        }
+        change({ op: 'link', slug: c.slug, id: work.id, value: value || null },
+          value ? 'Payment link saved.' : 'Payment link cleared.');
+      });
+
+      var buyState = document.createElement('p');
+      buyState.className = 'buy-state';
+      var hasPrice = typeof work.priceMinor === 'number';
+      var hasLink = typeof work.paymentLink === 'string' && work.paymentLink !== '';
+      buyState.textContent = hasPrice && hasLink
+        ? 'Buy button is showing on the site.'
+        : hasPrice
+          ? 'Price set. Add a payment link to show the Buy button.'
+          : hasLink
+            ? 'Link saved. Add a price to show the Buy button.'
+            : 'No Buy button: it needs a price and a payment link.';
+      if (hasPrice && hasLink) buyState.classList.add('on');
+
+      payBox.append(linkLabel, saveLink, buyState);
+      row.append(payBox);
 
       var controls = document.createElement('div');
       controls.className = 'controls';
