@@ -1,51 +1,55 @@
 /* Card payment inside the page: the panel that holds Stripe's embedded checkout.
-   Sand palette, same shapes as the rest of the site. */
+   Sand panel, cream form: Stripe paints the inside of the form itself, so the
+   panel only frames it and keeps the site's spacing and type. */
 html.pay-open{overflow:hidden}
 
 /* no Stripe keys on the site yet: no Buy button, so nobody reaches a dead end */
 html.pay-off .btn-buy,html.pay-off .pay-note{display:none}
 
-.pay-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:26px}
+.pay-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px}
 .pay-modal[hidden]{display:none}
-.pay-backdrop{position:absolute;inset:0;background:rgba(18,14,9,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.pay-panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:760px;max-height:min(92vh,940px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.85);-webkit-overflow-scrolling:touch}
+.pay-backdrop{position:absolute;inset:0;background:rgba(18,14,9,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pay-panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:700px;max-height:min(94vh,900px);overflow:auto;background:var(--bg);border:1px solid rgba(226,194,142,.22);border-radius:20px;box-shadow:0 40px 90px -30px rgba(0,0,0,.88);-webkit-overflow-scrolling:touch}
 
-.pay-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 24px 16px;border-bottom:1px solid rgba(98,82,60,.55)}
+.pay-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px 12px;border-bottom:1px solid rgba(226,194,142,.14)}
 .pay-titles{min-width:0}
-.pay-eyebrow{margin:0 0 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.pay-title{margin:0;font-family:var(--display,Archivo,Helvetica,Arial,sans-serif);font-size:1.3rem;line-height:1.25;color:var(--cream)}
-.pay-sub{margin:6px 0 0;font-size:14px;color:var(--ink-2)}
-.pay-close{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
-.pay-close:hover{border-color:var(--ink);color:var(--cream)}
+.pay-eyebrow{margin:0 0 4px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.pay-title{margin:0;font-family:var(--display,Archivo,Helvetica,Arial,sans-serif);font-size:1.16rem;line-height:1.2;color:var(--cream)}
+.pay-sub{margin:4px 0 0;font-size:13px;color:var(--ink-2)}
+.pay-close{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid rgba(226,194,142,.32);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.pay-close:hover{border-color:var(--accent);color:var(--cream);background:rgba(226,194,142,.10)}
 
-.pay-body{padding:18px 24px 6px}
-.pay-mount{min-height:120px}
-.pay-loading{margin:0;padding:26px 0 30px;text-align:center;color:var(--ink-2);font-size:14.5px}
+.pay-body{padding:10px 14px 2px}
+.pay-mount{min-height:120px;border-radius:14px;overflow:hidden}
+.pay-loading{margin:0;padding:22px 0 26px;text-align:center;color:var(--ink-2);font-size:14px}
 
-.pay-notice{margin:0 0 16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(226,194,142,.07)}
+.pay-notice{margin:0 0 12px;padding:14px 16px;border:1px solid rgba(226,194,142,.28);border-radius:14px;background:rgba(226,194,142,.09)}
 .pay-notice[hidden]{display:none}
-.pay-notice p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55}
-.pay-notice .btn{margin-top:12px}
-.pay-notice.bad{border-color:rgba(214,120,110,.45);background:rgba(214,120,110,.08)}
+.pay-notice p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.5}
+.pay-notice .btn{margin-top:10px;height:44px;font-size:13.5px}
+.pay-notice.bad{border-color:rgba(214,120,110,.5);background:rgba(214,120,110,.10)}
 
-.pay-foot{margin:0;padding:2px 24px 20px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.pay-foot{margin:0;padding:8px 18px 14px;font-size:11.5px;line-height:1.45;color:var(--muted)}
 
 /* phones: the panel becomes a sheet that fills the screen, so Stripe's form has room */
 @media(max-width:640px){
   .pay-modal{padding:0;align-items:stretch}
   .pay-panel{max-width:none;max-height:none;height:100%;border-radius:0;border:0}
-  .pay-head{padding:18px 18px 14px;position:sticky;top:0;background:var(--surface);z-index:2}
-  .pay-title{font-size:1.15rem}
-  .pay-body{padding:14px 14px 4px}
-  .pay-foot{padding:0 18px 18px}
+  .pay-head{padding:14px 16px 10px;position:sticky;top:0;background:var(--bg);z-index:2}
+  .pay-eyebrow{font-size:10px}
+  .pay-title{font-size:1.08rem}
+  .pay-sub{font-size:12.5px}
+  .pay-body{padding:8px 10px 0}
+  .pay-mount{border-radius:12px}
+  .pay-foot{padding:8px 16px 12px;font-size:11px}
 }
 
 /* the thank-you page */
-.pay-done{max-width:640px}
-.pay-done .pay-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 24px}
-.pay-done h1{margin:0 0 10px;font-size:1.7rem;color:var(--cream)}
+.pay-done{max-width:620px}
+.pay-done .pay-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.pay-done h1{margin:0 0 8px;font-size:1.6rem;color:var(--cream)}
 .pay-done p{margin:0 0 12px;color:var(--ink-2)}
-.pay-done .pay-lines{display:grid;gap:8px;margin:18px 0 22px;padding:16px 18px;border-radius:14px;background:rgba(42,35,24,.45);border:1px solid var(--line)}
+.pay-done .pay-lines{display:grid;gap:8px;margin:16px 0 20px;padding:14px 16px;border-radius:12px;background:rgba(42,35,24,.45);border:1px solid var(--line)}
 .pay-done .pay-lines[hidden]{display:none}
-.pay-done .pay-line{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;color:var(--ink-2)}
+.pay-done .pay-line{display:flex;justify-content:space-between;gap:14px;font-size:14px;color:var(--ink-2)}
 .pay-done .pay-line strong{color:var(--cream);font-weight:600}
