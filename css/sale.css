@@ -3,10 +3,15 @@
 .sale-item{display:flex;flex-direction:column;gap:12px}
 .sale-item .tile{display:block}
 .sale-item img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#272015}
-.sale-meta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sale-meta{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .sale-meta strong{display:block;color:#f7e8ca;font-size:1.05rem}
 .sale-meta small{color:#efdcb9;display:block;margin-bottom:2px}
 .sale-meta .btn{white-space:nowrap}
+.sale-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sale-actions .btn-ask{background:transparent;color:#f7e8ca;border:1px solid rgba(247,232,202,.38)}
+.sale-actions .btn-ask:hover{border-color:#f7e8ca;background:rgba(247,232,202,.06)}
+.pay-note{display:block;color:#efdcb9;font-size:12.5px;margin-top:-2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sale-empty{color:#efdcb9;font-size:1.02rem;margin:0}
 @media(max-width:850px){.sale-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.sale-grid{grid-template-columns:1fr;row-gap:26px}}
