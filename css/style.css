@@ -284,7 +284,7 @@ p{margin:0}
   .lb-btn{width:42px;height:42px}
 }
 @media (max-width:520px){
-  .grid-gallery{columns:1}
+  .grid-gallery{columns:2;column-gap:12px}
 }
 /* ---------- phone: clarity pass ---------- */
 @media (max-width:640px){
@@ -306,8 +306,8 @@ p{margin:0}
   .grid-work{gap:42px;margin-top:26px}
   .card-cap{margin-top:12px;font-size:15px;align-items:baseline}
   .card-cap span:first-child{font-weight:500}
-  .grid-gallery{columns:1;margin-top:26px}
-  .grid-gallery .tile{margin-bottom:24px}
+  .grid-gallery{columns:2;column-gap:12px;margin-top:26px}
+  .grid-gallery .tile{margin-bottom:12px}
   .grid-gallery .tile img{width:100%}
   .cats,.cats.three{gap:42px}
   .cat-body{margin-top:12px}
