@@ -1,5 +1,6 @@
 'use strict';
 const { getDoc, setDoc, verifyIdToken, bearer } = require('../_lib/fb');
+const link = require('../_lib/link');
 const SEED = require('../../data/seed.json');
 
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -76,6 +77,10 @@ module.exports = async function handler(req, res) {
       if (!isFinite(n) || n < 1 || n > 100000000) return res.status(400).json({ error: 'bad-price' });
       hit.work.priceMinor = n;
     }
+  } else if (op === 'link') {
+    const pay = link.read(body.value);
+    if (!pay.ok) return res.status(400).json({ error: 'bad-link' });
+    hit.work.paymentLink = pay.value;
   } else if (op === 'move') {
     const dir = body.dir === -1 ? -1 : 1;
     const to = hit.index + dir;
